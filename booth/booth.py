@@ -38,7 +38,7 @@ PWM_FREQ = 20000
 # Timing
 SHUTDOWN_HOLD_TIME = 3
 
-AWB_MODE = controls.AwbModeEnum.Indoor
+AWB_MODE = controls.AwbModeEnum.Fluorescent
 AE_MODE = controls.AeExposureModeEnum.Short
 
 # Image and display
@@ -193,6 +193,7 @@ class PhotoBooth:
             "AnalogueGain": 4,
             "ExposureTime": 30000,
             "AwbMode": AWB_MODE,
+            "AwbEnable": False
         }
         
         self.button = None
@@ -302,6 +303,7 @@ class PhotoBooth:
         picam2.set_controls({"ScalerCrop": self.get_prev_crop_rectangle(crop_to_screen=False)}) # Don't crop the initial preview
         picam2.set_controls({"AeExposureMode": AE_MODE})
         picam2.set_controls({"AwbMode": AWB_MODE})
+        picam2.set_controls({"AwbEnable": False})
         return picam2
     
     def set_cam_controls_capture(self):
@@ -318,7 +320,8 @@ class PhotoBooth:
                 "Saturation": self._prev_saturation,
                 "AeEnable": True,
                 "AeExposureMode": AE_MODE,
-                "AwbMode": AWB_MODE
+                "AwbMode": AWB_MODE,
+                "AwbEnable": False
             })
 
     def init_preview(self):
