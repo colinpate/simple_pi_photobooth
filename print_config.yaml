@@ -7,6 +7,10 @@ print_postfixes:
     - "_gray"
 h_crop_2x6: 0.9
 h_pad: 0.04
+v_pad: 0
+# Offsets redistribute existing padding on the final print image.
+h_offset: 0 # -1 all bottom, 0 centered, +1 all top
+v_offset: 0 # -1 all right, 0 centered, +1 all left
 mount_addresses:
     - "192.168.1.114"
     - "boothpi"
