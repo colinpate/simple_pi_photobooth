@@ -43,10 +43,14 @@ def get_args():
                         help="Vertical crop ratio for photos placed in 2x6")
                         
     parser.add_argument("--h_pad", type=float, default=0.04,
-                        help="Blank padding added to sides to acount for cutoff")
+                        help="Blank padding added to top and bottom of the print image")
     
     parser.add_argument("--v_pad", type=float, default=0.02,
-                        help="Blank padding added to top and bottom to acount for cutoff")
+                        help="Blank padding added to the left and right of the print image")
+    parser.add_argument("--h_offset", type=float, default=0,
+                        help="Split h_pad between top and bottom (-1 all bottom, 0 centered, +1 all top)")
+    parser.add_argument("--v_offset", type=float, default=0,
+                        help="Split v_pad between left and right (-1 all right, 0 centered, +1 all left)")
 
     parser.add_argument("--sideload_dir", type=str, default="",
                         help="Local path on Kiosk to directory to sideload photos (not from Booth) to be printed")
@@ -108,6 +112,8 @@ def main():
                 "v_crop_2x6": args.v_crop_2x6,
                 "h_pad": args.h_pad,
                 "v_pad": args.v_pad,
+                "h_offset": args.h_offset,
+                "v_offset": args.v_offset,
                 "watermark": watermark,
                 "background_color": background_color
             }

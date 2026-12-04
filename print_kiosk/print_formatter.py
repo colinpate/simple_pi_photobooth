@@ -11,11 +11,19 @@ class PrintFormatter:
                  watermark=None, 
                  test_mode=False, 
                  background_color=(255, 255, 255),
+                 h_offset=0,
+                 v_offset=0,
                  **kwargs
             ):
         self.print_format = print_format
         self.h_pad = h_pad
         self.v_pad = v_pad
+        if not -1 <= h_offset <= 1:
+            raise ValueError("h_offset must be between -1 and 1")
+        if not -1 <= v_offset <= 1:
+            raise ValueError("v_offset must be between -1 and 1")
+        self.h_offset = h_offset
+        self.v_offset = v_offset
         self.test_mode = test_mode
         self.background_color = background_color
         
@@ -192,19 +200,16 @@ class PrintFormatter:
                     thickness
                 ) 
             
-        if self.h_pad:
-            image_height = out_image.shape[0]
-            image_width = out_image.shape[1]
-            pad_height = int((image_height * self.h_pad) / 2)
-            pad = (np.ones((pad_height, image_width, 3)) * self.background_color).astype(np.uint8)
-            out_image = cv2.vconcat([pad, out_image, pad])
-
-        if self.v_pad:
-            image_height = out_image.shape[0]
-            image_width = out_image.shape[1]
-            pad_width = int((image_width * self.v_pad) / 2)
-            pad = (np.ones((image_height, pad_width, 3)) * self.background_color).astype(np.uint8)
-            out_image = cv2.hconcat([pad, out_image, pad])
+        if self.h_pad or self.v_pad:
+            image_height, image_width = out_image.shape[:2]
+            half_height = int(image_height * self.h_pad / 2)
+            half_width = int(image_width * self.v_pad / 2)
+            top = half_height + round(half_height * self.h_offset)
+            left = half_width + round(half_width * self.v_offset)
+            out_image = cv2.copyMakeBorder(
+                out_image, top, 2 * half_height - top, left, 2 * half_width - left,
+                cv2.BORDER_CONSTANT, value=tuple(self.background_color)
+            )
 
         return out_image, preview_image
         
